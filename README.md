@@ -1,5 +1,15 @@
 # Assignment-4
 
+## To run the dashboard
+From the repository root, run the following in PowerShell with Python installed. If you downloaded the assignment folder separately, start inside that folder and skip the first command.
+
+cd assignment-4
+python -m pip install -r requirements.txt
+python Task1.py
+
+Data and calculation. The cleaned Square file contains 2,676 sales records across 19 dates from September 8 through October 2, 2026. The dashboard uses 1,490 records flagged as drinks with an item of Latte, Matcha Latte, or Chai Latte, a milk value in the cleaned file, and an hour from 9 through 15 inclusive. Each row counts once, including when its quantity exceeds one. For each group, oat milk share is 100 times the number of rows coded Oat divided by all eligible rows in that group. Whole-drink and grouped-period percentages use pooled counts. Each is computed before rounding. The final CSV retains blank milk entries, including 116 regular Latte rows. The dashboard excludes blank milk values. If those orders differ systematically from the included rows, the observed shares may differ from the shares for all sales
+
+
 ## Task 1 · Final interface and design decisions
 I extended the Assignment 3 heatmap with a linked bar chart. The heatmap shows all three drinks at once. Its dropdown switches between individual hours and grouped periods. The bar chart keeps two selections visible and reports the second value minus the first. A third selection replaces the oldest. The heatmap labels include sample sizes, and the app suppresses percentages based on fewer than eight records.
 
