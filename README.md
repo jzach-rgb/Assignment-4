@@ -13,4 +13,39 @@ Before and after. The earlier static figure displayed both time scales at once. 
 1. Chai’s oat milk share fell mainly between morning and midday
 Question and process. Did Chai Latte’s oat milk share rise or fall over the day? In Grouped time and Time cell mode, select each of the three chai cells in sequence. Then select the afternoon followed by the early morning cell to display the full gap.
 
+| Chai Latte period | Oat records / eligible records | Oat milk share |
+|---|---:|---:|
+| 9–10 AM | 20 / 52 | 38.5% |
+| 11 AM–12 PM | 7 / 36 | 19.4% |
+| 1–3 PM | 11 / 61 | 18.0% |
 
+Morning exceeded afternoon by 20.4 percentage points using unrounded shares. About 19.0 points of the decline had already occurred by midday. The afternoon period actually included more chai records than the morning period, yet fewer of them used oat milk. The midday estimate rests on seven oat records, so the small midday-to-afternoon difference is especially sensitive to a few orders. The three periods also span different numbers of hours. Percentages describe the composition of orders within each period.
+
+
+2. Matcha had the highest oat milk share, and regular latte had the most oat milk records
+Question and process. Does the drink most likely to include oat milk also account for the most oat milk records? Choose Whole drink and click each drink row. Compare regular Latte and Matcha Latte under Oat milk share, then switch those same selections to Recorded drink count. The bars show rounded shares and total eligible records. To reproduce each oat count exactly, filter the CSV using the eligibility rules above, group by Item, and count rows where Milk equals Oat.
+
+| Drink, all displayed hours | Oat records / eligible records | Oat milk share |
+|---|---:|---:|
+| Matcha Latte | 109 / 343 | 31.8% |
+| Latte | 261 / 998 | 26.2% |
+| Chai Latte | 38 / 149 | 25.5% |
+
+
+Matcha led regular latte by 5.6 percentage points, but regular latte accounted for 261 of the 408 oat records across the three drinks, about 64%. For a menu question about how often a drink is customized with oat, share is the relevant measure. For understanding which drink appears most often in oat orders, its higher overall volume matters. The count bars display all eligible records. Estimating actual milk consumption would also require drink sizes, quantities, and milk volume per drink.
+
+
+3. A single morning percentage hides a rise in oat milk use for regular latte
+Question and process. Is the 9–10 AM group representative of both hours? Choose Time cell and Individual hours. Select Latte at 9:00 and 10:00. Then clear the bars, select 9:00 Latte, switch to Grouped time, and select the 9–10 AM Latte cell. The dashboard retains the hourly selection while showing the pooled value.
+
+| Regular Latte time | Oat records / eligible records | Oat milk share |
+|---|---:|---:|
+| 9 AM hour | 34 / 175 | 19.4% |
+| 10 AM hour | 56 / 206 | 27.2% |
+| Pooled 9–10 AM | 90 / 381 | 23.6% |
+
+
+The hourly share rose 7.8 percentage points. The pooled 23.6% obscures that difference and sits closer to the 10 AM value because more records came from that hour. The pooled estimate is 4.2 points above the 9 AM estimate. The grouped and hourly estimates overlap because the group includes both hours. This comparison shows the effect of aggregation. It cannot establish that the hourly increase occurred on each of the 19 dates. The evidence for the cross-view comparison appears under Task 1.
+
+
+Question the data could not resolve. Do the same customers switch away from oat milk in chai later in the day, or do different customers buy chai at those times? The records have no customer identifier. Both explanations fit the observed morning-to-afternoon decline. Following within-person choices would require repeated observations that can be linked to the same customer.
