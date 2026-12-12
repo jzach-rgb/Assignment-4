@@ -19,9 +19,16 @@ Two results from the Assignment 3 evaluation shaped the final interface. Ten par
 
 Before and after. The earlier static figure displayed both time scales at once. In the final dashboard, the bars preserve a chosen value from each scale, including its denominator. The example below keeps 9 AM Latte visible after switching to the 9–10 AM group. 
 
+<img width="940" height="891" alt="Screenshot 2026-12-11 220141" src="https://github.com/user-attachments/assets/3062de6a-da46-4fe6-ad3f-b82f8917648c" />
+
+
 ## Task 2 · Three findings
 1. Chai’s oat milk share fell mainly between morning and midday
 Question and process. Did Chai Latte’s oat milk share rise or fall over the day? In Grouped time and Time cell mode, select each of the three chai cells in sequence. Then select the afternoon followed by the early morning cell to display the full gap.
+
+
+<img width="952" height="1017" alt="chai" src="https://github.com/user-attachments/assets/99619dd2-c9ba-41ea-a5f8-47094078319f" />
+
 
 | Chai Latte period | Oat records / eligible records | Oat milk share |
 |---|---:|---:|
@@ -35,6 +42,11 @@ Morning exceeded afternoon by 20.4 percentage points using unrounded shares. Abo
 2. Matcha had the highest oat milk share, and regular latte had the most oat milk records
 Question and process. Does the drink most likely to include oat milk also account for the most oat milk records? Choose Whole drink and click each drink row. Compare regular Latte and Matcha Latte under Oat milk share, then switch those same selections to Recorded drink count. The bars show rounded shares and total eligible records. To reproduce each oat count exactly, filter the CSV using the eligibility rules above, group by Item, and count rows where Milk equals Oat.
 
+<img width="955" height="1077" alt="drink shares" src="https://github.com/user-attachments/assets/f93ebdfd-7cbd-4ca0-b8f2-a2a16d7dc525" />
+
+<img width="955" height="1020" alt="drink counts" src="https://github.com/user-attachments/assets/96367a28-22af-4109-acef-1bfc68d44418" />
+
+
 | Drink, all displayed hours | Oat records / eligible records | Oat milk share |
 |---|---:|---:|
 | Matcha Latte | 109 / 343 | 31.8% |
@@ -47,6 +59,9 @@ Matcha led regular latte by 5.6 percentage points, but regular latte accounted f
 
 3. A single morning percentage hides a rise in oat milk use for regular latte
 Question and process. Is the 9–10 AM group representative of both hours? Choose Time cell and Individual hours. Select Latte at 9:00 and 10:00. Then clear the bars, select 9:00 Latte, switch to Grouped time, and select the 9–10 AM Latte cell. The dashboard retains the hourly selection while showing the pooled value.
+
+<img width="955" height="1020" alt="lattehours" src="https://github.com/user-attachments/assets/6294d8b2-fcc1-40d3-8961-3985bdfac66a" />
+
 
 | Regular Latte time | Oat records / eligible records | Oat milk share |
 |---|---:|---:|
