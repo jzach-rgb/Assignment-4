@@ -49,3 +49,17 @@ The hourly share rose 7.8 percentage points. The pooled 23.6% obscures that diff
 
 
 Question the data could not resolve. Do the same customers switch away from oat milk in chai later in the day, or do different customers buy chai at those times? The records have no customer identifier. Both explanations fit the observed morning-to-afternoon decline. Following within-person choices would require repeated observations that can be linked to the same customer.
+
+
+
+## Task 3 · How the project evolved
+
+1. From modifiers to a measurable question. Assignment 1 proposed studying modifier frequency, ordering time, price, and combinations. An early line sketch compared modifier counts over time. A busy hour could increase every line even if the fraction choosing oat stayed constant. This led to measuring the share within each drink and time group. The unit of analysis became a sales record, which can be identified consistently from the file. Original questions, sketches, and collection notes
+
+   
+2. From alternative designs to the heatmap. Assignment 2 explored normalized stacked bars for milk choices and a heatmap for oat share across hours. The stacked bars made overall differences easy to read, but hid variation within a drink over time. Adding cell counts to the heatmap made small samples visible. Grouping hours provided a second level of detail. The final interface brings back bars for selected comparisons while retaining the heatmap for exploring the complete pattern. Assignment 2 alternatives and iterations
+
+3. From switching views to retaining a comparison. Assignment 3 compared a static pair of heatmaps with a dropdown-controlled heatmap. The aggregation task exposed a practical drawback of switching views. The viewer could lose sight of the first number. Assignment stores selections independently of the dropdown, so the 9 AM value stays visible when the pooled period appears. Study measurements
+
+4. What the final exploration changed. The all-hours ranking suggested matcha was the leading oat drink. Splitting by time revealed that morning chai had a higher oat share than morning matcha, 38.5% versus 31.0%. Switching from share to count revealed another meaning of “leading”: regular latte contributed the most oat records. A useful follow-up is whether the morning chai pattern recurs on individual dates with enough observations.
+
