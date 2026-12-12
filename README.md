@@ -79,12 +79,18 @@ Question the data could not resolve. Do the same customers switch away from oat 
 
 ## Task 3 · How the project evolved
 
-1. From modifiers to a measurable question. Assignment 1 proposed studying modifier frequency, ordering time, price, and combinations. An early line sketch compared modifier counts over time. A busy hour could increase every line even if the fraction choosing oat stayed constant. This led to measuring the share within each drink and time group. The unit of analysis became a sales record, which can be identified consistently from the file. Original questions, sketches, and collection notes
+1. From modifiers to a measurable question. Assignment 1 proposed studying modifier frequency, ordering time, price, and combinations. An early line sketch compared modifier counts over time. A busy hour could increase every line even if the fraction choosing oat stayed constant. This led to measuring the share within each drink and time group. The unit of analysis became a sales record, which can be identified consistently from the file. 
+
+[Original questions, sketches, and collection notes](https://github.com/jzach-rgb/CS-424-Activity-1).
 
    
-2. From alternative designs to the heatmap. Assignment 2 explored normalized stacked bars for milk choices and a heatmap for oat share across hours. The stacked bars made overall differences easy to read, but hid variation within a drink over time. Adding cell counts to the heatmap made small samples visible. Grouping hours provided a second level of detail. The final interface brings back bars for selected comparisons while retaining the heatmap for exploring the complete pattern. Assignment 2 alternatives and iterations
+2. From alternative designs to the heatmap. Assignment 2 explored normalized stacked bars for milk choices and a heatmap for oat share across hours. The stacked bars made overall differences easy to read, but hid variation within a drink over time. Adding cell counts to the heatmap made small samples visible. Grouping hours provided a second level of detail. The final interface brings back bars for selected comparisons while retaining the heatmap for exploring the complete pattern. 
+
+[Assignment 2 visualization alternatives and iterations](https://github.com/jzach-rgb/CS-424-homework-2).
 
 3. From switching views to retaining a comparison. Assignment 3 compared a static pair of heatmaps with a dropdown-controlled heatmap. The aggregation task exposed a practical drawback of switching views. The viewer could lose sight of the first number. Assignment stores selections independently of the dropdown, so the 9 AM value stays visible when the pooled period appears. Study measurements
+
+[Assignment 3 participant measurements](https://github.com/jzach-rgb/CS-424-Assignment-3/blob/15abbe0/results_answers.csv).
 
 4. What the final exploration changed. The all-hours ranking suggested matcha was the leading oat drink. Splitting by time revealed that morning chai had a higher oat share than morning matcha, 38.5% versus 31.0%. Switching from share to count revealed another meaning of “leading”: regular latte contributed the most oat records. A useful follow-up is whether the morning chai pattern recurs on individual dates with enough observations.
 
@@ -92,7 +98,27 @@ Question the data could not resolve. Do the same customers switch away from oat 
 ## Task 4 · Development and contributions
 Challenge 1 — Retaining a selection when the heatmap changes. The original dropdown replaced the x-axis categories and displayed values. A column position can mean 9 AM in one view and 9–10 AM in another. Looking up an old position in the new view risks comparing the wrong groups. The final callback reads the drink and time labels at click time, chooses the corresponding summary, and saves the label, percentage, and count in a Dash store. The comparison callback reads these stored values even after the dropdown changes. The implementation also ignores a duplicate selection and limits the store to the two most recent distinct groups. The 9 AM versus pooled-morning screenshot above exercises this exact case. The lesson was to save the meaning and value of each selection at the moment of the click.
 
+The callback saves the drink, time, record count, and oat milk share at the moment of the click. These two lines keep the most recent previous selection and add the new one:
+
+```python
+selection = {"label": label, "n": int(counts.loc[drink, time]), "share": float(share)}
+return picks[-1:] + [selection]
+```
+
+The hourly-versus-grouped Latte screenshot under Task 1 shows the result. [View the callback in Task1.py](Task1.py).
+
+
 Challenge 2 — Getting from a working heatmap export to a working dashboard. Opening the standalone HTML showed the heatmap alone. An intermediate export attempted to read a separate comparison template. During local debugging, removing the path variable caused a NameError, calling read_text on a string caused an AttributeError, and switching to open exposed the underlying FileNotFoundError for comparison.html. Changing path syntax could not supply the missing file. The uploaded Python version removed that dependency, kept a standalone heatmap export, and put the linked chart in the running Dash app. The live app starts with two labeled selections, making it clear that the comparison is active. This also clarified which launch instructions a reader needs. The HTML export is useful for inspecting the heatmap; the Python server handles the two-chart callbacks.
 
 
-I worked on this project by myself. The data was collected and prepared by me using sales data from Cor Coffee, I developed the visualizations using python and various frameworks, I ran the participant evaluations with the help of volunteers. 
+My terminal showed this error:
+
+```text
+FileNotFoundError: [Errno 2] No such file or directory: 'comparison.html'
+```
+
+I fixed the startup error by removing the dependency on `comparison.html`. The script now exports the standalone heatmap with `chart.write_html(...)`. Running `python Task1.py` starts the dashboard with both linked charts. [View the working implementation](https://github.com/jzach-rgb/CS-424-Assignment-3/commit/7f0693b1d8260aad7975fe3d8bba1a947dc9c15a).
+
+I was the sole contribtor in this project. The data was collected and prepared by me using sales data from Cor Coffee, I developed the visualizations using python and various frameworks, I ran the participant evaluations with the help of volunteers. 
+
+Development history: [Assignment 3 heatmap](https://github.com/jzach-rgb/CS-424-Assignment-3/commit/8dd52a93824806cddb173212fcbb6e7b8bc20c9e) · [Participant evaluation analysis](https://github.com/jzach-rgb/CS-424-Assignment-3/commit/634578717028edd76a0126377276a6445652b53e) · [Assignment 4 dashboard upload](https://github.com/jzach-rgb/CS-424-Assignment-3/commit/7f0693b1d8260aad7975fe3d8bba1a947dc9c15a)
